@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard Administrativo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Dashboard administrativo responsive con Grid y Flexbox, accesible y con sidebar colapsable." />
+</head>
+<body>
+  <!-- Enlace para saltar directo al contenido con el teclado -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="dashboard">
+    <!-- Header -->
+    <header class="header" role="banner">
+      <button id="sidebarToggle"
+              class="icon-btn"
+              aria-label="Abrir menú de navegación"
+              aria-controls="sidebar"
+              aria-expanded="false">
+        <!-- Ícono de hamburguesa -->
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" focusable="false">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="brand">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" fill="currentColor" />
+        </svg>
+        <span>AdminBoard</span>
+      </div>
+
+      <form class="search" role="search" aria-label="Buscar">
+        <label class="sr-only" for="q">Buscar</label>
+        <input id="q" name="q" type="search" placeholder="Buscar..." />
+      </form>
+
+      <nav aria-label="Acciones de usuario" class="user-actions">
+        <button class="pill-btn">Notificaciones</button>
+        <button class="pill-btn">Perfil</button>
+      </nav>
+    </header>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" role="navigation" aria-label="Sidebar" data-collapsed="true">
+      <ul class="menu" role="menu">
+        <li><a role="menuitem" href="#" class="active">
+          <span class="menu-icon" aria-hidden="true">🏠</span> Inicio
+        </a></li>
+        <li><a role="menuitem" href="#"><span class="menu-icon" aria-hidden="true">📦</span> Inventario</a></li>
+        <li><a role="menuitem" href="#"><span class="menu-icon" aria-hidden="true">🧾</span> Ventas</a></li>
+        <li><a role="menuitem" href="#"><span class="menu-icon" aria-hidden="true">👥</span> Usuarios</a></li>
+        <li><a role="menuitem" href="#"><span class="menu-icon" aria-hidden="true">📈</span> Analítica</a></li>
+        <li class="separator" aria-hidden="true"></li>
+        <li><a role="menuitem" href="#"><span class="menu-icon" aria-hidden="true">⚙️</span> Ajustes</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main -->
+    <main id="contenido" class="main" role="main" tabindex="-1">
+      <!-- Cards de resumen -->
+      <section aria-labelledby="resumen-title" class="cards">
+        <h2 id="resumen-title" class="section-title">Resumen</h2>
+
+        <article class="card" tabindex="0" aria-label="Ventas del día">
+          <div class="card-header">
+            <span class="card-icon" aria-hidden="true">🧾</span>
+            <span class="card-kpi">Ventas (hoy)</span>
+          </div>
+          <div class="card-value">$ 2.450.000</div>
+          <p class="card-trend positive">▲ +8% vs. ayer</p>
+        </article>
+
+        <article class="card" tabindex="0" aria-label="Usuarios activos">
+          <div class="card-header">
+            <span class="card-icon" aria-hidden="true">👥</span>
+            <span class="card-kpi">Usuarios activos</span>
+          </div>
+          <div class="card-value">1.284</div>
+          <p class="card-trend neutral">• estable</p>
+        </article>
+
+        <article class="card" tabindex="0" aria-label="Ingresos mensuales">
+          <div class="card-header">
+            <span class="card-icon" aria-hidden="true">💰</span>
+            <span class="card-kpi">Ingresos (mes)</span>
+          </div>
+          <div class="card-value">$ 54.300.000</div>
+          <p class="card-trend positive">▲ +12% m/m</p>
+        </article>
+
+        <article class="card" tabindex="0" aria-label="Retención">
+          <div class="card-header">
+            <span class="card-icon" aria-hidden="true">🔁</span>
+            <span class="card-kpi">Retención</span>
+          </div>
+          <div class="card-value">87%</div>
+          <p class="card-trend warning">▼ -2 pts</p>
+        </article>
+      </section>
+
+      <!-- Gráfico (SVG accesible) -->
+      <section aria-labelledby="grafico-title" class="panel">
+        <h2 id="grafico-title" class="section-title">Ventas semanales</h2>
+        <figure role="img" aria-labelledby="chart-title chart-desc" class="chart">
+          <figcaption id="chart-title" class="sr-only">Barras de ventas por día</figcaption>
+          <div id="chart-desc" class="sr-only">Comparación de ventas de lunes a domingo.</div>
+          <!-- SVG simple de barras -->
+          <svg viewBox="0 0 320 160" width="100%" height="160" aria-hidden="true">
+            <rect x="0" y="0" width="320" height="160" fill="none" />
+            <!-- Eje X -->
+            <line x1="20" y1="140" x2="300" y2="140" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+            <!-- Barras -->
+            <g transform="translate(30,0)">
+              <rect x="0"   y="100" width="24" height="40"  class="bar"></rect>
+              <rect x="40"  y="80"  width="24" height="60"  class="bar"></rect>
+              <rect x="80"  y="60"  width="24" height="80"  class="bar"></rect>
+              <rect x="120" y="70"  width="24" height="70"  class="bar"></rect>
+              <rect x="160" y="85"  width="24" height="55"  class="bar"></rect>
+              <rect x="200" y="50"  width="24" height="90"  class="bar"></rect>
+              <rect x="240" y="95"  width="24" height="45"  class="bar"></rect>
+            </g>
+            <!-- Etiquetas -->
+            <g font-size="10" opacity="0.8">
+              <text x="32"  y="155">L</text>
+              <text x="72"  y="155">M</text>
+              <text x="112" y="155">X</text>
+              <text x="152" y="155">J</text>
+              <text x="192" y="155">V</text>
+              <text x="232" y="155">S</text>
+              <text x="272" y="155">D</text>
+            </g>
+          </svg>
+        </figure>
+      </section>
+
+      <!-- Tabla -->
+      <section aria-labelledby="tabla-title" class="panel">
+        <h2 id="tabla-title" class="section-title">Últimas ventas</h2>
+        <div class="table-wrap" role="region" aria-label="Tabla de últimas ventas" tabindex="0">
+          <table class="table" role="table">
+            <thead>
+              <tr role="row">
+                <th scope="col">#</th>
+                <th scope="col">Cliente</th>
+                <th scope="col">Producto</th>
+                <th scope="col">Fecha</th>
+                <th scope="col" class="right">Total</th>
+                <th scope="col" class="right">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1024</td><td>María G.</td><td>Teclado</td><td>2025-08-12</td>
+                <td class="right">$ 180.000</td><td class="right"><span class="badge success">Pagado</span></td>
+              </tr>
+              <tr>
+                <td>1025</td><td>Carlos R.</td><td>Monitor</td><td>2025-08-12</td>
+                <td class="right">$ 920.000</td><td class="right"><span class="badge warning">Pendiente</span></td>
+              </tr>
+              <tr>
+                <td>1026</td><td>Ana S.</td><td>Mouse</td><td>2025-08-13</td>
+                <td class="right">$ 75.000</td><td class="right"><span class="badge success">Pagado</span></td>
+              </tr>
+              <tr>
+                <td>1027</td><td>Julián T.</td><td>Silla</td><td>2025-08-14</td>
+                <td class="right">$ 540.000</td><td class="right"><span class="badge danger">Rechazado</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <small>© 2025 AdminBoard — Hecho con HTML5, CSS Grid/Flexbox. Accesible y responsive.</small>
+    </footer>
+  </div>
+
+  <!-- JS mínimo para sidebar accesible -->
+  <script>
+    (function () {
+      const btn = document.getElementById('sidebarToggle');
+      const sidebar = document.getElementById('sidebar');
+      const mq = window.matchMedia('(max-width: 1023px)');
+
+      function setCollapsed(collapsed) {
+        sidebar.dataset.collapsed = collapsed ? 'true' : 'false';
+        btn.setAttribute('aria-expanded', (!collapsed).toString());
+      }
+
+      btn.addEventListener('click', () => {
+        const collapsed = sidebar.dataset.collapsed !== 'false';
+        setCollapsed(!collapsed);
+        // Enfocar primer link cuando se abre 
+        if (sidebar.dataset.collapsed === 'false' && mq.matches) {
+          const firstLink = sidebar.querySelector('a');
+          firstLink && firstLink.focus();
+        }
+      });
+
+      // Cerrar con Esc 
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mq.matches && sidebar.dataset.collapsed === 'false') {
+          setCollapsed(true);
+          btn.focus();
+        }
+      });
+
+      // Al pasar a desktop, asegurar sidebar visible
+      function handleMQ(e) {
+        if (!e.matches) setCollapsed(false);
+        else setCollapsed(true); // inicia colapsado
+      }
+      mq.addEventListener ? mq.addEventListener('change', handleMQ) : mq.addListener(handleMQ);
+      handleMQ(mq);
+    })();
+  </script>
+</body>
+</html>
